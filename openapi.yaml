@@ -1,0 +1,26 @@
+openapi: 3.0.3
+info:
+  title: SwagHub Private Raw $ ref Demo
+  version: 1.0.0
+  description: >
+    Demonstrates resolving an external $ref from a private GitHub repository raw URL
+    with a temporary ?token= query parameter placed before the # fragment identifier.
+paths:
+  /pets/{petId}:
+    get:
+      summary: Get a pet by ID
+      operationId: getPetById
+      parameters:
+        - name: petId
+          in: path
+          required: true
+          description: The ID of the pet to retrieve
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A single pet object resolved from a private GitHub raw URL
+          content:
+            application/json:
+              schema:
+                $ref: 'https://raw.githubusercontent.com/shaky2k15/testingapp/main/sample.yaml#/components/schemas/Pet'
